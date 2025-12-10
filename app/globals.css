@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* Root custom properties - keep outside Tailwind layers */
+:root {
+	--bg: #f8fafc; /* slate-50 */
+	--muted: #6b7280; /* gray-500 */
+	--brand: #0ea5e9;
+	--brand-dark: #0284c7;
+	--surface: #ffffff;
+	--card-radius: 1rem;
+	--control-height: 48px;
+	--control-padding: 0.75rem;
+	--shadow-strong: 0 10px 20px rgba(2,6,23,0.08);
+}
+
+/* Custom global styles */
+/* keep base layer only for resets and typographic defaults */
+@layer base {
+	/* make root container fill available height */
+	html, body, #__next {
+		height: 100%;
+	}
+
+	/* Improve base sizing for mobile readability */
+	html { font-size: 16px; }
+
+	body {
+		background-color: var(--bg);
+		color: #0f172a; /* slate-900 */
+		font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		margin: 0;
+	}
+
+	h1, h2, h3, h4 {
+		font-weight: 600;
+		color: #0f172a;
+	}
+
+	a {
+		color: var(--brand);
+		text-decoration: none;
+	}
+
+	a:hover {
+		text-decoration: underline;
+	}
+}
+
+@layer components {
+	.card {
+		background-color: var(--surface);
+		border-radius: var(--card-radius);
+		box-shadow: var(--shadow-strong);
+		padding: 1.25rem;
+		display: block;
+		width: 100%;
+	}
+
+	.btn-primary {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background-color: var(--brand);
+		color: #ffffff;
+		font-weight: 600;
+		padding: 0.9rem 1.25rem;
+		height: var(--control-height);
+		min-width: 120px;
+		border-radius: 0.75rem;
+		box-shadow: 0 8px 20px rgba(2,6,23,0.08);
+		transition: transform .12s ease, background-color .12s ease;
+		touch-action: manipulation;
+		cursor: pointer;
+	}
+
+	.btn-primary:hover {
+		transform: translateY(-1px);
+		background-color: var(--brand-dark);
+	}
+
+	.btn-ghost {
+		background: transparent;
+		border: 1px solid rgba(15,23,42,0.06);
+		color: inherit;
+		padding: 0.6rem 0.9rem;
+		border-radius: 0.6rem;
+	}
+
+	.form-input {
+		margin-top: 0.25rem;
+		width: 100%;
+		padding: var(--control-padding);
+		height: var(--control-height);
+		border: 1px solid #e5e7eb;
+		border-radius: 0.6rem;
+		background-color: #fbfdff;
+		outline: none;
+		font-size: 1rem;
+		box-sizing: border-box;
+	}
+
+	.form-input:focus {
+		box-shadow: 0 0 0 4px rgba(14,165,233,0.08);
+		border-color: var(--brand);
+	}
+
+	.form-row { display:flex; gap:0.75rem; align-items:center }
+	.form-row .form-input { flex:1 }
+
+	.muted { color: var(--muted); }
+
+	.actions-row { display:flex; gap:0.5rem; align-items:center }
+
+	.small-note { font-size: 0.85rem; color: var(--muted) }
+}
+
+/* Global box-sizing and reduced-motion preference */
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+	:root { scroll-behavior: auto; }
+	* { transition: none !important; animation: none !important; }
+}
+
+@layer utilities {
+	.brand-grad {
+		background-image: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+	}
+}
+
+/* Responsive/mobile tweaks */
+@media (max-width: 768px) {
+	.card { padding: 1rem; border-radius: 0.8rem }
+	.btn-primary { width: 100%; min-width: 0; height: calc(var(--control-height) + 6px) }
+	.form-row { flex-direction: column; align-items: stretch }
+	.actions-row { justify-content: flex-end }
+	.text-sm { font-size: .95rem }
+}
+
+@media (max-width: 420px) {
+	.card { padding: 0.9rem }
+	html { font-size: 14px }
+	.form-input { height: 46px; padding: 0.6rem }
+	.btn-primary { height: 52px }
+}
+
+/* Accessibility focus-visible */
+:focus-visible { outline: 3px solid rgba(14,165,233,0.12); outline-offset: 2px }
+
+/* Utility helpers for center layout */
+.app-center { max-width: 1000px; margin: 0 auto; padding: 1rem }
+
+/* Print rules: hide everything except elements marked as printable-report */
+@media print {
+	/* hide all body children by default */
+	body * { visibility: hidden !important; }
+
+	/* show printable area and its children */
+	.printable-report, .printable-report * { visibility: visible !important; }
+
+	/* position printable area at the top-left */
+	.printable-report { position: absolute !important; left: 0; top: 0; width: 100%; }
+
+	/* improve table appearance on print */
+	.printable-report table { width: 100%; border-collapse: collapse; font-size: 12pt; }
+	.printable-report th, .printable-report td { border: 1px solid #ddd; padding: 8px; }
+	.printable-report thead th { background: #f3f4f6; font-weight: 600; }
+
+	/* force black text and remove background colors that may not print well */
+	.printable-report, .printable-report * { color: #000 !important; background: transparent !important; box-shadow: none !important; }
+}
